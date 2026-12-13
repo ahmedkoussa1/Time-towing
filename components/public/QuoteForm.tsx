@@ -49,7 +49,7 @@ export function QuoteForm({ className }: QuoteFormProps) {
 
   return (
     <Card className={className}>
-      <form action="/api/quotes" method="POST" onSubmit={handleSubmit} className="grid sm:grid-cols-2 gap-4 p-6">
+      <form onSubmit={handleSubmit} className="grid sm:grid-cols-2 gap-4 p-6">
         <div className="sm:col-span-2 space-y-2">
           <label className="text-sm font-medium text-muted">{t('quote.name')}</label>
           <Input label={t('quote.name')} name="customerName" required />
