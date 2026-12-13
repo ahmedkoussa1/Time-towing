@@ -1,0 +1,136 @@
+// Prisma Schema — Time Towing
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  fullName  String
+  phone     String?
+  role      String   @default("CUSTOMER") // CUSTOMER | EMPLOYEE | ADMIN
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotes    Quote[]
+  tasks     Task[]     @relation("EmployeeTasks")
+  auditLogs AuditLog[]
+  sessions  Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  address   String?
+  city      String   @default("Chicago")
+  state     String   @default("IL")
+  zipCode   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  quotes Quote[]
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  price       Decimal  @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+
+  quotes Quote[]
+}
+
+model Quote {
+  id             String    @id @default(cuid())
+  customerId     String
+  serviceId      String?
+  userId         String? // employee who created/handled
+  vehicleYear    Int?
+  vehicleMake    String?
+  vehicleModel   String?
+  vehicleVin     String?
+  pickupAddress  String
+  city           String    @default("Chicago")
+  state          String    @default("IL")
+  zipCode        String?
+  status         String    @default("PENDING") // PENDING | ACCEPTED | REJECTED | COMPLETED | CANCELLED
+  estimatedPrice Decimal   @default(0)
+  finalPrice     Decimal?  @default(0)
+  paid           Boolean   @default(false)
+  paidAt         DateTime?
+  notes          String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  service  Service? @relation(fields: [serviceId], references: [id])
+  user     User?    @relation(fields: [userId], references: [id])
+  tasks    Task[]
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  employeeId  String
+  quoteId     String?
+  status      String    @default("OPEN") // OPEN | IN_PROGRESS | COMPLETED | CANCELLED
+  priority    String    @default("MEDIUM") // LOW | MEDIUM | HIGH | URGENT
+  dueDate     DateTime?
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  employee User   @relation("EmployeeTasks", fields: [employeeId], references: [id])
+  quote    Quote? @relation(fields: [quoteId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String?
+  entityId  String?
+  details   String?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Setting {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String
+  email     String?
+  message   String
+  city      String   @default("Chicago")
+  status    String   @default("NEW") // NEW | READ | REPLIED
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ديزاد برو للحلول والتجهيزات | DZ-Pro Solutions</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+    .print-only { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-invoice, #printable-invoice * { visibility: visible; }
+      #printable-invoice { position: absolute; left: 0; top: 0; width: 100%; display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- شريط التنقل العلوي (Navbar) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-900/90 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      
+      <!-- الشعار -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showView('store')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-black text-xl text-white shadow-lg shadow-indigo-600/30">
+          DZ
+        </div>
+        <div>
+          <span class="text-xl font-extrabold text-white">ديزاد<span class="text-indigo-400">برو</span></span>
+          <span class="block text-[10px] text-slate-400">للحلول والتجهيزات</span>
+        </div>
+      </div>
+
+      <!-- روابط التنقل السريع بين الأقسام واللوحات -->
+      <nav class="hidden md:flex items-center gap-2 bg-slate-800/60 p-1.5 rounded-2xl border border-slate-700/60 text-xs font-bold">
+        <button onclick="showView('store')" id="nav-store" class="px-4 py-2 rounded-xl bg-indigo-600 text-white transition shadow">
+          🛍️ المتجر والواجهة
+        </button>
+        <button onclick="showView('admin')" id="nav-admin" class="px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-700 transition">
+          👑 لوحة المسؤول (Admin)
+        </button>
+        <button onclick="showView('employee')" id="nav-employee" class="px-4 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-700 transition">
+          👷 لوحة العامل (Employee)
+        </button>
+      </nav>
+
+      <!-- أزرار السلة وتسجيل الدخول -->
+      <div class="flex items-center gap-3">
+        <button onclick="openCartModal()" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition flex items-center gap-2">
+          <span>🛒</span>
+          <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-extrabold">0</span>
+        </button>
+
+        <button onclick="openLoginModal()" id="auth-btn" class="px-4 py-2 rounded-xl bg-indigo-600/10 hover:bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold transition">
+          دخول النظام
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 1. واجهة المتجر والصفحة العامة (STORE VIEW) -->
+  <!-- ========================================== -->
+  <main id="view-store" class="flex-1">
+    
+    <!-- Hero Section -->
+    <section class="relative pt-16 pb-20 px-6 text-center max-w-5xl mx-auto overflow-hidden">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-indigo-300 text-xs font-semibold mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        توصيل سريع ودفع عند الاستلام في 58 ولاية جزائرية
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-black text-white leading-tight mb-6">
+        تجهيزات ذكية وحلول احترافية <br>
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400">
+          لمقرات أعمالك ومكاتبك
+        </span>
+      </h1>
+      <p class="text-slate-300 max-w-2xl mx-auto text-base sm:text-lg mb-8">
+        سيرفرات Dell، كاميرات مراقبة 4K، وشبكات متكاملة مع التركيب، الضمان الرسمي، وخدمة ما بعد البيع.
+      </p>
+      <div class="flex justify-center gap-4">
+        <a href="#catalog-section" class="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 transition">
+          تصفح الكتالوج المباشر
+        </a>
+      </div>
+    </section>
+
+    <!-- دليل المنتجات والخدمات (Catalog) -->
+    <section id="catalog-section" class="py-12 px-6 max-w-7xl mx-auto border-t border-slate-800">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl font-black text-white">العتاد والخدمات المتوفرة</h2>
+          <p class="text-slate-400 text-xs mt-1">اختر التجهيزات وأضفها للسلة للطلب المباشر</p>
+        </div>
+
+        <!-- تصفية وبحث -->
+        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <input 
+            type="text" 
+            id="search-input" 
+            oninput="renderProducts()" 
+            placeholder="بحث بالاسم..." 
+            class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-indigo-500"
+          >
+          <select 
+            id="filter-category" 
+            onchange="renderProducts()" 
+            class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none"
+          >
+            <option value="ALL">جميع التصنيفات</option>
+            <option value="شبكات">شبكات وسيرفرات</option>
+            <option value="مراقبة">أنظمة مراقبة</option>
+            <option value="خدمات">خدمات مهنية</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- شبكة المنتجات -->
+      <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- يتم التوليد عبر JavaScript -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 2. لوحة تحكم المسؤول (ADMIN DASHBOARD)      -->
+  <!-- ========================================== -->
+  <main id="view-admin" class="flex-1 p-6 max-w-7xl mx-auto w-full hidden">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-slate-800">
+      <div>
+        <div class="inline-block px-2.5 py-0.5 rounded bg-indigo-500/10 text-indigo-400 text-xs font-bold border border-indigo-500/20 mb-1">
+          بوابة الإدارة المركزية (ADMIN)
+        </div>
+        <h1 class="text-2xl font-black text-white">إدارة الطلبات، التوزيع، وفريق العمل</h1>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="exportToCSV()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition">
+          📊 تصدير Excel (CSV)
+        </button>
+        <button onclick="openAddProductModal()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition">
+          + إضافة منتج جديد
+        </button>
+      </div>
+    </div>
+
+    <!-- بطاقات الإحصائيات الفورية -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <div class="text-slate-400 text-xs font-bold mb-2">إجمالي المبيعات المؤكدة والمسجلة</div>
+        <div id="stat-revenue" class="text-3xl font-black text-emerald-400">0 دج</div>
+      </div>
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <div class="text-slate-400 text-xs font-bold mb-2">إجمالي الطلبات المستلمة</div>
+        <div id="stat-orders-count" class="text-3xl font-black text-white">0</div>
+      </div>
+      <div class="bg-slate-900 p-6 rounded-2xl border border-slate-800">
+        <div class="text-slate-400 text-xs font-bold mb-2">الطلبات قيد المراجعة والتجهيز</div>
+        <div id="stat-pending-count" class="text-3xl font-black text-amber-400">0</div>
+      </div>
+    </div>
+
+    <!-- جدول إدارة الطلبات الفعلي -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl mb-8">
+      <div class="p-4 bg-slate-800/50 border-b border-slate-800 flex justify-between items-center">
+        <h3 class="font-bold text-white text-sm">قائمة الطلبات المسجلة من المتجر (محدثة لحظياً)</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-right text-xs">
+          <thead class="bg-slate-800/80 text-slate-300 border-b border-slate-700 font-bold">
+            <tr>
+              <th class="p-3">رقم الطلب</th>
+              <th class="p-3">الزبون والهاتف</th>
+              <th class="p-3">الولاية والعنوان</th>
+              <th class="p-3">المبلغ الإجمالي</th>
+              <th class="p-3">الحالة الحالية</th>
+              <th class="p-3">العامل المكلف</th>
+              <th class="p-3 text-center">وصل التسليم</th>
+            </tr>
+          </thead>
+          <tbody id="admin-orders-table" class="divide-y divide-slate-800 text-slate-300">
+            <!-- يتم تعبئته آلياً عبر JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 3. لوحة تحكم العامل (EMPLOYEE DASHBOARD)   -->
+  <!-- ========================================== -->
+  <main id="view-employee" class="flex-1 p-6 max-w-7xl mx-auto w-full hidden">
+    <div class="mb-8 pb-4 border-b border-slate-800">
+      <div class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20 mb-1">
+        بوابة العامل الميداني (EMPLOYEE)
+      </div>
+      <h1 class="text-2xl font-black text-white">مهام التجهيز والشحنات المسندة للتوزيع</h1>
+      <p class="text-slate-400 text-xs mt-1">مرحباً كريم بن علي! حدّث حالة الشحنات والمهام فور إنجازها</p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-8">
+      <!-- المهام التقنية المكلف بها -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h3 class="font-bold text-white text-sm mb-4">المهام التقنية اليومية</h3>
+        <div id="employee-tasks-list" class="space-y-4">
+          <!-- يتم ملؤها بـ JS -->
+        </div>
+      </div>
+
+      <!-- الشحنات المسندة للتسليم -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h3 class="font-bold text-white text-sm mb-4">الطلبات المسندة إليك للتسليم الميداني</h3>
+        <div id="employee-orders-list" class="space-y-4">
+          <!-- يتم ملؤها بـ JS -->
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- 4. النوافذ المنبثقة (MODALS)                -->
+  <!-- ========================================== -->
+
+  <!-- Modal: سلة المشتريات وإتمام الطلب (Checkout) -->
+  <div id="cart-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-2xl rounded-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center pb-4 border-b border-slate-800 mb-6">
+        <h3 class="text-lg font-black text-white">سلة المشتريات وإتمام الطلب</h3>
+        <button onclick="closeCartModal()" class="text-slate-400 hover:text-white text-xl">✕</button>
+      </div>
+
+      <!-- قائمة عناصر السلة -->
+      <div id="cart-items-container" class="space-y-3 mb-6">
+        <!-- JS -->
+      </div>
+
+      <!-- نموذج إتمام الطلب (Checkout Form) -->
+      <form id="checkout-form" onsubmit="handleCheckout(event)" class="border-t border-slate-800 pt-6 space-y-4">
+        <h4 class="font-bold text-white text-sm">بيانات التوصيل (الدفع عند الاستلام):</h4>
+        
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">الاسم الكامل أو اسم المؤسسة *</label>
+            <input type="text" id="cust-name" required placeholder="مثال: سفيان حميدي" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">رقم الهاتف (للتأكيد والتسليم) *</label>
+            <input type="tel" id="cust-phone" required placeholder="0550112233" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs">
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">الولاية (58 ولاية) *</label>
+            <select id="cust-wilaya" onchange="updateDeliveryFee()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs">
+              <!-- يتم ملء الـ 58 ولاية بـ JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">البلدية *</label>
+            <input type="text" id="cust-commune" required placeholder="مثال: سيدي امحمد" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">العنوان بالتفصيل *</label>
+          <input type="text" id="cust-address" required placeholder="الشارع، رقم العمارة أو المكتب..." class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-xs">
+        </div>
+
+        <!-- ملخص السعر النهائي -->
+        <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-400">
+            <span>مجموع المنتجات:</span>
+            <span id="summary-subtotal" class="font-bold text-white">0 دج</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>رسوم التوصيل:</span>
+            <span id="summary-delivery" class="font-bold text-white">0 دج</span>
+          </div>
+          <div class="flex justify-between text-base font-black text-indigo-400 pt-2 border-t border-slate-700">
+            <span>المجموع للدفع عند الاستلام:</span>
+            <span id="summary-total">0 دج</span>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-submit-order" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition">
+          تأكيد الطلب الآن (الدفع نقداً عند الاستلام)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: تسجيل الدخول (Login Modal) -->
+  <div id="login-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-md rounded-2xl p-6 sm:p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-lg font-bold text-white">دخول النظام الموحد</h3>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <p class="text-xs text-slate-400">اختر حساباً للدخول الفوري للتجربة:</p>
+        <button onclick="loginAs('ADMIN')" class="w-full p-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex justify-between items-center">
+          <span>دخول كمسؤول (ADMIN)</span>
+          <span class="text-[10px] opacity-80">admin@dzpro.dz</span>
+        </button>
+        <button onclick="loginAs('EMPLOYEE')" class="w-full p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs flex justify-between items-center">
+          <span>دخول كعامل (EMPLOYEE)</span>
+          <span class="text-[10px] opacity-80">karim.worker@dzpro.dz</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: فاتورة ووصل التسليم للطباعة -->
+  <div id="invoice-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 w-full max-w-xl rounded-2xl p-8 relative shadow-2xl">
+      <button onclick="closeInvoiceModal()" class="absolute top-4 left-4 p-2 text-slate-500 hover:text-black font-bold print:hidden">✕ إغلاق</button>
+      
+      <div id="printable-invoice">
+        <!-- JS تعبئة الفاتورة -->
+      </div>
+
+      <div class="mt-6 flex gap-3 print:hidden">
+        <button onclick="window.print()" class="w-full py-3 bg-indigo-600 text-white font-bold rounded-xl text-xs">
+          🖨️ طباعة الفاتورة الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-slate-900 border-t border-slate-800 py-6 px-6 text-center text-xs text-slate-500 mt-auto">
+    <p>© 2026 ديزاد برو للحلول والتجهيزات. متوافق مع الدفع عند الاستلام في 58 ولاية.</p>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 5. منطق التطبيق التفاعلي وقاعدة البيانات (JS) -->
+  <!-- ========================================== -->
+  <script>
+    // الولايات الـ 58 مع رسوم التوصيل
+    const WILAYAS = [
+      { code: 1, name: "أدرار", fee: 1200 }, { code: 2, name: "الشلف", fee: 700 }, { code: 3, name: "الأغواط", fee: 800 },
+      { code: 4, name: "أم البواقي", fee: 750 }, { code: 5, name: "باتنة", fee: 750 }, { code: 6, name: "بجاية", fee: 700 },
+      { code: 7, name: "بسكرة", fee: 800 }, { code: 8, name: "بشار", fee: 1100 }, { code: 9, name: "البليدة", fee: 500 },
+      { code: 10, name: "البويرة", fee: 600 }, { code: 11, name: "تمنراست", fee: 1400 }, { code: 12, name: "تبسة", fee: 800 },
+      { code: 13, name: "تلمسان", fee: 800 }, { code: 14, name: "تيارت", fee: 750 }, { code: 15, name: "تيزي وزو", fee: 650 },
+      { code: 16, name: "الجزائر العاصمة", fee: 450 }, { code: 17, name: "الجلفة", fee: 800 }, { code: 18, name: "جيجل", fee: 750 },
+      { code: 19, name: "سطيف", fee: 700 }, { code: 20, name: "سعيدة", fee: 800 }, { code: 21, name: "سكيكدة", fee: 750 },
+      { code: 22, name: "سيدي بلعباس", fee: 800 }, { code: 23, name: "عنابة", fee: 750 }, { code: 24, name: "قالمة", fee: 750 },
+      { code: 25, name: "قسنطينة", fee: 700 }, { code: 26, name: "المدية", fee: 600 }, { code: 27, name: "مستغانم", fee: 750 },
+      { code: 28, name: "المسيلة", fee: 750 }, { code: 29, name: "معسكر", fee: 750 }, { code: 30, name: "ورقلة", fee: 900 },
+      { code: 31, name: "وهران", fee: 700 }, { code: 32, name: "البيض", fee: 900 }, { code: 33, name: "إليزي", fee: 1400 },
+      { code: 34, name: "برج بوعريريج", fee: 700 }, { code: 35, name: "بومرداس", fee: 500 }, { code: 36, name: "الطارف", fee: 800 },
+      { code: 37, name: "تندوف", fee: 1400 }, { code: 38, name: "تيسمسيلت", fee: 750 }, { code: 39, name: "الوادي", fee: 850 },
+      { code: 40, name: "خنشلة", fee: 800 }, { code: 41, name: "سوق أهراس", fee: 800 }, { code: 42, name: "تيبازة", fee: 550 },
+      { code: 43, name: "ميلة", fee: 750 }, { code: 44, name: "عين الدفلى", fee: 650 }, { code: 45, name: "النعامة", fee: 950 },
+      { code: 46, name: "عين تموشنت", fee: 800 }, { code: 47, name: "غرداية", fee: 850 }, { code: 48, name: "غليزان", fee: 750 },
+      { code: 49, name: "تيميمون", fee: 1200 }, { code: 50, name: "برج باجي مختار", fee: 1500 }, { code: 51, name: "أولاد جلال", fee: 800 },
+      { code: 52, name: "بني عباس", fee: 1200 }, { code: 53, name: "عين صالح", fee: 1300 }, { code: 54, name: "عين قزام", fee: 1500 },
+      { code: 55, name: "توقرت", fee: 850 }, { code: 56, name: "جانت", fee: 1400 }, { code: 57, name: "المغير", fee: 850 },
+      { code: 58, name: "المنيعة", fee: 950 }
+    ];
+
+    // قاعدة البيانات المحلية في المتصفح
+    let products = JSON.parse(localStorage.getItem('dzpro_products')) || [
+      { id: '1', title: 'خادم مؤسساتي Dell PowerEdge R450', category: 'شبكات', price: 345000, desc: 'معالج Xeon Silver، رام 32GB ECC، تخزين 2x SSD Enterprise مع ضمان سنتين.' },
+      { id: '2', title: 'طقم كاميرات هيكفيجن 4K ColorVu (8 كاميرات)', category: 'مراقبة', price: 128000, desc: 'جهاز تسجيل NVR، قرص 4TB، رؤية ليلية ملونة 24/7 مع كشف ذكي للحركة.' },
+      { id: '3', title: 'خدمة تدقيق أمني وتهيئة جدار ناري Firewall', category: 'خدمات', price: 85000, desc: 'فحص ثغرات الاختراق، عزل شبكات الموظفين VLAN، ودعم فني معتمد.' }
+    ];
+
+    let orders = JSON.parse(localStorage.getItem('dzpro_orders')) || [
+      {
+        id: 'ord-1',
+        orderNumber: 'DZ-2026-0001',
+        customerName: 'مؤسسة الأفق للتجارة (سفيان حميدي)',
+        customerPhone: '0555998877',
+        wilaya: '16 - الجزائر العاصمة',
+        commune: 'سيدي امحمد',
+        address: 'عمارة النور الطابق 3',
+        items: [{ title: 'طقم كاميرات هيكفيجن 4K ColorVu (8 كاميرات)', qty: 1, price: 128000 }],
+        deliveryFee: 450,
+        totalAmount: 128450,
+        status: 'قيد التجهيز',
+        assignedTo: 'كريم بن علي'
+      }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem('dzpro_tasks')) || [
+      { id: 'tsk-1', title: 'تجهيز وضبط طقم الكاميرات للطلب DZ-2026-0001', desc: 'تحديث البرمجيات وضبط الاتصال قبل التسليم للزبون سفيان حميدي.', priority: 'عالية', status: 'جاري العمل' }
+    ];
+
+    let cart = [];
+    let currentRole = 'GUEST'; // 'GUEST' | 'ADMIN' | 'EMPLOYEE'
+
+    // حفظ التحديثات
+    function persistData() {
+      localStorage.setItem('dzpro_orders', JSON.stringify(orders));
+      localStorage.setItem('dzpro_tasks', JSON.stringify(tasks));
+      localStorage.setItem('dzpro_products', JSON.stringify(products));
+    }
+
+    // تبديل الواجهات
+    function showView(view) {
+      document.getElementById('view-store').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+      document.getElementById('view-employee').classList.add('hidden');
+
+      document.getElementById('nav-store').className = "px-4 py-2 rounded-xl text-slate-300 hover:text-white transition";
+      document.getElementById('nav-admin').className = "px-4 py-2 rounded-xl text-slate-300 hover:text-white transition";
+      document.getElementById('nav-employee').className = "px-4 py-2 rounded-xl text-slate-300 hover:text-white transition";
+
+      if (view === 'store') {
+        document.getElementById('view-store').classList.remove('hidden');
+        document.getElementById('nav-store').className = "px-4 py-2 rounded-xl bg-indigo-600 text-white shadow";
+        renderProducts();
+      } else if (view === 'admin') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        document.getElementById('nav-admin').className = "px-4 py-2 rounded-xl bg-indigo-600 text-white shadow";
+        renderAdminDashboard();
+      } else if (view === 'employee') {
+        document.getElementById('view-employee').classList.remove('hidden');
+        document.getElementById('nav-employee').className = "px-4 py-2 rounded-xl bg-indigo-600 text-white shadow";
+        renderEmployeeDashboard();
+      }
+    }
+
+    // عرض المنتجات في المتجر
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const grid = document.getElementById('products-grid');
+
+      const filtered = products.filter(p => {
+        const matchesQuery = p.title.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        const matchesCat = cat === 'ALL' || p.category === cat;
+        return matchesQuery && matchesCat;
+      });
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-700 transition">
+          <div>
+            <div class="flex justify-between items-center mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 text-xs font-bold">${p.category}</span>
+              <span class="text-xs text-emerald-400 font-semibold">متوفر للشحن</span>
+            </div>
+            <h3 class="text-base font-bold text-white mb-2">${p.title}</h3>
+            <p class="text-slate-400 text-xs leading-relaxed line-clamp-3 mb-6">${p.desc}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-800 flex justify-between items-center">
+            <div>
+              <span class="text-[10px] text-slate-500 block">السعر الصافي</span>
+              <span class="text-lg font-black text-white">${p.price.toLocaleString('ar-DZ')} <span class="text-xs text-indigo-400">دج</span></span>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition">
+              أضف للسلة
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // إدارة السلة
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cart.find(c => c.id === productId);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartBadge();
+      openCartModal();
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count-badge').innerText = count;
+    }
+
+    function openCartModal() {
+      document.getElementById('cart-modal').classList.remove('hidden');
+      renderCartItems();
+      populateWilayas();
+      updateDeliveryFee();
+    }
+
+    function closeCartModal() {
+      document.getElementById('cart-modal').classList.add('hidden');
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `<div class="text-center py-6 text-slate-400 text-xs">سلة المشتريات فارغة حالياً.</div>`;
+        return;
+      }
+      container.innerHTML = cart.map(item => `
+        <div class="flex justify-between items-center p-3 rounded-xl bg-slate-800/60 border border-slate-700 text-xs">
+          <div>
+            <div class="font-bold text-white">${item.title}</div>
+            <div class="text-indigo-400 font-bold">${item.price.toLocaleString('ar-DZ')} دج</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-1 bg-slate-700 rounded text-white font-bold">الكمية: ${item.qty}</span>
+            <button onclick="removeFromCart('${item.id}')" class="text-red-400 hover:text-red-300 font-bold px-2">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartBadge();
+      renderCartItems();
+      updateDeliveryFee();
+    }
+
+    function populateWilayas() {
+      const sel = document.getElementById('cust-wilaya');
+      if (sel.children.length === 0) {
+        sel.innerHTML = WILAYAS.map(w => `
+          <option value="${w.code}" ${w.code === 16 ? 'selected' : ''}>
+            ${w.code} - ولاية ${w.name} (توصيل: ${w.fee} دج)
+          </option>
+        `).join('');
+      }
+    }
+
+    function updateDeliveryFee() {
+      const sel = document.getElementById('cust-wilaya');
+      const wilayaCode = parseInt(sel.value || 16);
+      const wilaya = WILAYAS.find(w => w.code === wilayaCode) || WILAYAS[15];
+      
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const deliveryFee = cart.length > 0 ? wilaya.fee : 0;
+      const total = subtotal + deliveryFee;
+
+      document.getElementById('summary-subtotal').innerText = `${subtotal.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('summary-delivery').innerText = `${deliveryFee.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('summary-total').innerText = `${total.toLocaleString('ar-DZ')} دج`;
+    }
+
+    // إتمام وتسجيل الطلب
+    function handleCheckout(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert('سلة المشتريات فارغة!');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value;
+      const phone = document.getElementById('cust-phone').value;
+      const wilayaCode = parseInt(document.getElementById('cust-wilaya').value);
+      const wilaya = WILAYAS.find(w => w.code === wilayaCode);
+      const commune = document.getElementById('cust-commune').value;
+      const address = document.getElementById('cust-address').value;
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const deliveryFee = wilaya.fee;
+      const totalAmount = subtotal + deliveryFee;
+
+      const orderNumber = `DZ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const newOrder = {
+        id: `ord-${Date.now()}`,
+        orderNumber,
+        customerName: name,
+        customerPhone: phone,
+        wilaya: `${wilaya.code} - ${wilaya.name}`,
+        commune,
+        address,
+        items: [...cart],
+        deliveryFee,
+        totalAmount,
+        status: 'قيد المراجعة',
+        assignedTo: 'كريم بن علي'
+      };
+
+      // حفظ في قاعدة البيانات المحلية
+      orders.unshift(newOrder);
+      persistData();
+
+      // تفريغ السلة وإغلاق النافذة
+      cart = [];
+      updateCartBadge();
+      closeCartModal();
+
+      alert(`🎉 تم تأكيد طلبك بنجاح!\nرقم الطلب: ${orderNumber}\nالمبلغ المطلوب عند الاستلام: ${totalAmount.toLocaleString('ar-DZ')} دج\n(يمكنك الآن التبديل للوحة الأدمن لمعاينة الطلب وطباعة الفاتورة).`);
+    }
+
+    // لوحة تحكم الأدمن
+    function renderAdminDashboard() {
+      const revenue = orders.reduce((sum, o) => sum + o.totalAmount, 0);
+      const pending = orders.filter(o => o.status === 'قيد المراجعة' || o.status === 'قيد التجهيز').length;
+
+      document.getElementById('stat-revenue').innerText = `${revenue.toLocaleString('ar-DZ')} دج`;
+      document.getElementById('stat-orders-count').innerText = orders.length;
+      document.getElementById('stat-pending-count').innerText = pending;
+
+      const tbody = document.getElementById('admin-orders-table');
+      tbody.innerHTML = orders.map(o => `
+        <tr class="hover:bg-slate-800/40">
+          <td class="p-3 font-mono font-bold text-indigo-400">${o.orderNumber}</td>
+          <td class="p-3">
+            <div class="font-bold text-white">${o.customerName}</div>
+            <div class="text-[11px] text-slate-400" dir="ltr">${o.customerPhone}</div>
+          </td>
+          <td class="p-3">${o.wilaya} - ${o.commune}</td>
+          <td class="p-3 font-extrabold text-white">${o.totalAmount.toLocaleString('ar-DZ')} دج</td>
+          <td class="p-3">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-slate-800 border border-slate-700 rounded px-2 py-1 text-[11px] font-bold text-white">
+              <option ${o.status === 'قيد المراجعة' ? 'selected' : ''}>قيد المراجعة</option>
+              <option ${o.status === 'مؤكد هاتفياً' ? 'selected' : ''}>مؤكد هاتفياً</option>
+              <option ${o.status === 'قيد التجهيز' ? 'selected' : ''}>قيد التجهيز</option>
+              <option ${o.status === 'مع الموزع' ? 'selected' : ''}>مع الموزع</option>
+              <option ${o.status === 'مسلّم ومكتمل' ? 'selected' : ''}>مسلّم ومكتمل</option>
+            </select>
+          </td>
+          <td class="p-3">${o.assignedTo || 'غير مسند'}</td>
+          <td class="p-3 text-center">
+            <button onclick="printInvoice('${o.id}')" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded text-[11px] font-bold">
+              🖨️ طباعة
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateOrderStatus(id, newStatus) {
+      const order = orders.find(o => o.id === id);
+      if (order) {
+        order.status = newStatus;
+        persistData();
+        renderAdminDashboard();
+      }
+    }
+
+    // طباعة الفاتورة
+    function printInvoice(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const container = document.getElementById('printable-invoice');
+      container.innerHTML = `
+        <div class="border-b pb-4 mb-4 flex justify-between items-center text-right">
+          <div>
+            <h2 class="text-xl font-black text-slate-900">ديزاد برو للحلول والتجهيزات</h2>
+            <p class="text-xs text-slate-600">وصل تسليم وفاتورة رسمية (COD)</p>
+          </div>
+          <div class="font-mono text-xs font-bold text-indigo-700">
+            ${order.orderNumber}
+          </div>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-lg text-xs space-y-1 mb-4 text-right">
+          <div><strong>الزبون:</strong> ${order.customerName} (${order.customerPhone})</div>
+          <div><strong>العنوان:</strong> ${order.wilaya} - ${order.commune} - ${order.address}</div>
+        </div>
+
+        <table class="w-full text-right text-xs mb-4 border">
+          <thead class="bg-slate-100 font-bold border-b">
+            <tr>
+              <th class="p-2">العنصر</th>
+              <th class="p-2">الكمية</th>
+              <th class="p-2">السعر الأحادي</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            ${order.items.map(it => `
+              <tr>
+                <td class="p-2">${it.title}</td>
+                <td class="p-2">${it.qty}</td>
+                <td class="p-2">${it.price.toLocaleString('ar-DZ')} دج</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+
+        <div class="text-left text-xs space-y-1 mb-4">
+          <div>رسوم التوصيل: <strong>${order.deliveryFee.toLocaleString('ar-DZ')} دج</strong></div>
+          <div class="text-sm font-black text-indigo-700">المجموع المطلوب نقداً: ${order.totalAmount.toLocaleString('ar-DZ')} دينار جزائري</div>
+        </div>
+      `;
+
+      document.getElementById('invoice-modal').classList.remove('hidden');
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoice-modal').classList.add('hidden');
+    }
+
+    // لوحة تحكم العامل
+    function renderEmployeeDashboard() {
+      const tasksDiv = document.getElementById('employee-tasks-list');
+      tasksDiv.innerHTML = tasks.map(t => `
+        <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white text-sm">${t.title}</span>
+            <select onchange="updateTaskStatus('${t.id}', this.value)" class="bg-slate-900 border border-slate-700 text-white rounded px-2 py-1 font-bold">
+              <option ${t.status === 'قيد الانتظار' ? 'selected' : ''}>قيد الانتظار</option>
+              <option ${t.status === 'جاري العمل' ? 'selected' : ''}>جاري العمل</option>
+              <option ${t.status === 'تم الإنجاز' ? 'selected' : ''}>تم الإنجاز</option>
+            </select>
+          </div>
+          <p class="text-slate-400">${t.desc}</p>
+        </div>
+      `).join('');
+
+      const ordersDiv = document.getElementById('employee-orders-list');
+      ordersDiv.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700 text-xs space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-mono font-bold text-indigo-400">${o.orderNumber}</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-bold">${o.status}</span>
+          </div>
+          <div class="font-bold text-white">${o.customerName} - ${o.customerPhone}</div>
+          <div class="text-slate-400">${o.wilaya} - ${o.address}</div>
+          <div class="text-emerald-400 font-black">تحصيل نقدي: ${o.totalAmount.toLocaleString('ar-DZ')} دج</div>
+        </div>
+      `).join('');
+    }
+
+    function updateTaskStatus(id, newStatus) {
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        task.status = newStatus;
+        persistData();
+      }
+    }
+
+    // تصدير CSV
+    function exportToCSV() {
+      let csv = '\uFEFFرقم الطلب,الزبون,الهاتف,الولاية,المجموع (DZD),الحالة\n';
+      orders.forEach(o => {
+        csv += `"${o.orderNumber}","${o.customerName}","${o.customerPhone}","${o.wilaya}",${o.totalAmount},"${o.status}"\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `dzpro_orders_${Date.now()}.csv`;
+      link.click();
+    }
+
+    // نظام تسجيل الدخول التجريبي
+    function openLoginModal() { document.getElementById('login-modal').classList.remove('hidden'); }
+    function closeLoginModal() { document.getElementById('login-modal').classList.add('hidden'); }
+    function loginAs(role) {
+      currentRole = role;
+      closeLoginModal();
+      document.getElementById('auth-btn').innerText = role === 'ADMIN' ? 'المدير العام (أدمن)' : 'كريم (عامل)';
+      showView(role === 'ADMIN' ? 'admin' : 'employee');
+    }
+
+    // البدء الأولي
+    renderProducts();
+    updateCartBadge();
+  </script>
+</body>
+</html>

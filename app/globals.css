@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0 0 / 0; /* falls back to tailwind 'bg' */
+    --foreground: 248 250 252;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    margin: 0;
+  }
+
+  * {
+    border-color: var(--line);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
